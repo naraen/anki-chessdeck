@@ -16,18 +16,18 @@ arm64 is good. x86_64 is not.
 #### Cleanup of old crud. 
 
 1. Cleanup Anaconda if installed. 
-conda install anaconda-clean
-anaconda-clean --yes
+conda install anaconda-clean. 
+anaconda-clean --yes. 
 
 2. Cleanup  config
-clear conda references, if any, from ~/.bash_profile.
-rm -rf /Users/naraen/opt/anaconda3
+clear conda references, if any, from ~/.bash_profile.  
+rm -rf /Users/naraen/opt/anaconda3. 
 
 #### New Install
-brew install python
-pip install --upgrade pip
-pip install ultralytics opencv-python-headless numpy
+brew install python. 
+pip install --upgrade pip. 
+pip install ultralytics opencv-python-headless numpy scikit-image. 
 
 ### Create python env
-/opt/homebrew/bin/python3 -m venv board-scan
-source board-scan/bin/activate
+/opt/homebrew/bin/python3 -m venv _pyenv
+source _pyenv/bin/activate

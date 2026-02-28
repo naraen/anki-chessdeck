@@ -23,8 +23,18 @@ BOARD_CELL_SIZE = BOARD_INNER_SIZE // 8
 IMAGE_COLUMN_INDEX = 4      # column containing base64 image
 QUESTION_COLUMN_INDEX = 1       # column containing "#523:" and white/black
 FEN_COLUMN_INDEX = 2    # column to update with function return value
-
+ANSWER_COLUMN_INDEX = 3  # column containing the answer (not used in processing, but may be needed for output)
 HEADER_ROWS = 4
+
+# Mapping Unicode chess symbols → PGN letters
+CHESS_MAP = str.maketrans({
+    "♔": "K", "♚": "K",
+    "♕": "Q", "♛": "Q",
+    "♖": "R", "♜": "R",
+    "♗": "B", "♝": "B",
+    "♘": "N", "♞": "N",
+    "♙": "",  "♟": "",   # pawns usually omitted in PGN
+})
 # ==========================
 
 def load_templates():
@@ -111,10 +121,15 @@ def classify_square(square, templates):
     return best_label
 
 
+# ============================================================
+# REPLACE UNICODE CHARACTERS WITH EQUIVALENT PGN STANDARD
+# ============================================================
+def normalize_pgn_line(line: str) -> str:
+    return line.translate(CHESS_MAP)
+
 # ==============================
 # BUILD FEN
 # ==============================
-
 def label_to_fen_symbol(label):
     mapping = {
         "wP": "P", "wN": "N", "wB": "B", "wR": "R", "wQ": "Q", "wK": "K",
@@ -355,21 +370,14 @@ with open(INPUT_FILE, "r", newline="", encoding="utf-8") as infile, \
             # Rotate 180 degrees (if black to move)
             if color_suffix == "b":
                 img = flip_board_with_border(img, border_width=BOARD_BORDER_WIDTH)
-            #    img = flip_board_cells_only(img)
-                #img = cv2.rotate(img, cv2.ROTATE_180)
 
             # Save image
             cv2.imwrite(image_path, img)
 
-            # with open(image_path, "wb") as img_file:
-            #     img_file.write(image_bytes)
-
             # Replace image column with normal img tag
             row[IMAGE_COLUMN_INDEX] = f'<img src="{image_filename}">'
 
-            # ==========================
-            # CALL YOUR FUNCTION HERE
-            # ==========================
+            # Update FEN column
             fen_text = process_board(image_path, color_suffix)
 
             # Ensure row has enough columns
@@ -377,6 +385,10 @@ with open(INPUT_FILE, "r", newline="", encoding="utf-8") as infile, \
                 row.extend([""] * (FEN_COLUMN_INDEX - len(row) + 1))
 
             row[FEN_COLUMN_INDEX] = fen_text
+
+            # Cleanup Unicode chess symbols in answer column
+            pgn_text = normalize_pgn_line(row[ANSWER_COLUMN_INDEX])
+            row[ANSWER_COLUMN_INDEX] = pgn_text
 
         except Exception as e:
             print(f"Error processing row: {e}")

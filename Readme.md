@@ -26,7 +26,7 @@ rm -rf /Users/naraen/opt/anaconda3.
 #### New Install
 brew install python. 
 pip install --upgrade pip. 
-pip install ultralytics opencv-python-headless numpy scikit-image. 
+pip install ultralytics opencv-python-headless numpy scikit-image
 
 ### Create python env
 /opt/homebrew/bin/python3 -m venv _pyenv

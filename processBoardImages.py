@@ -368,8 +368,8 @@ with open(INPUT_FILE, "r", newline="", encoding="utf-8") as infile, \
                 raise ValueError("Image decode failed")
 
             # Rotate 180 degrees (if black to move)
-            if color_suffix == "b":
-                img = flip_board_with_border(img, border_width=BOARD_BORDER_WIDTH)
+            #if color_suffix == "b":
+            #    img = flip_board_with_border(img, border_width=BOARD_BORDER_WIDTH)
 
             # Save image
             cv2.imwrite(image_path, img)
@@ -379,7 +379,9 @@ with open(INPUT_FILE, "r", newline="", encoding="utf-8") as infile, \
 
             # Update FEN column
             fen_text = process_board(image_path, color_suffix)
-
+            #if color_suffix == "b":
+            #    fen_text = fen_text[::-1]
+                
             # Ensure row has enough columns
             if FEN_COLUMN_INDEX >= len(row):
                 row.extend([""] * (FEN_COLUMN_INDEX - len(row) + 1))
